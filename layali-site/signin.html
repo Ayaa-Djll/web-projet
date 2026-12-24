@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In – LAYALI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="signin.css">
+</head>
+<body class="page-auth page-signin">
+  <div class="auth-split">
+    <aside class="auth-left" style="background-image:url('img/signup-bg.webp');">
+      <div class="auth-left-overlay">
+        <a href="index.html" class="auth-brand">LAYALI</a>
+        <p>where tradition meets innovation, blending the rich heritage of Arabian perfumery with modern sophistication.</p>
+      </div>
+    </aside>
+
+    <main class="auth-right">
+      <div class="auth-card">
+        <a href="index.html" class="auth-logo-link" aria-label="Layali Home">
+          <img src="img/logo p back.png" alt="LAYALI">
+        </a>
+        <h1>Welcome back !</h1>
+
+        <form id="signInForm" novalidate>
+          <div class="auth-field">
+            <label for="loginEmail">Email</label>
+            <input type="text" id="loginEmail" placeholder="Email or phone number" autocomplete="username" required>
+          </div>
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" required>
+              <button type="button" class="toggle-pass" id="toggleLoginPass" aria-label="Show or hide password">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="auth-meta">
+            <label class="switch-label">
+              <span>Remember me</span>
+              <input type="checkbox" id="rememberMe" checked>
+              <span class="switch-slider"></span>
+            </label>
+            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <p class="auth-feedback" id="authFeedback" role="status"></p>
+
+          <button type="submit" class="auth-btn-primary">Sign in</button>
+          <button type="button" class="auth-btn-google" id="googleAuthBtn">
+            <span class="g-badge">G</span>
+            <span>Sign in with Google</span>
+          </button>
+
+          <p class="auth-switch">Don't have an account? <a href="signup.html">Sign up now</a></p>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="signin.js"></script>
+</body>
+</html>

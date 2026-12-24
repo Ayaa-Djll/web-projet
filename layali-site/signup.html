@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account – LAYALI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body class="page-auth page-signup">
+  <div class="auth-split">
+    <aside class="auth-left" style="background-image:url('img/signup-bg.webp');">
+      <div class="auth-left-overlay">
+        <a href="index.html" class="auth-brand">LAYALI</a>
+        <p>where tradition meets innovation, blending the rich heritage of Arabian perfumery with modern sophistication.</p>
+      </div>
+    </aside>
+
+    <main class="auth-right">
+      <div class="auth-card">
+        <a href="index.html" class="auth-logo-link" aria-label="Layali Home">
+          <img src="img/logo p back.png" alt="LAYALI">
+        </a>
+        <h1>Welcome to LAYALI</h1>
+
+        <form id="signUpForm" novalidate>
+          <div class="auth-field">
+            <label for="regName">Name*</label>
+            <input type="text" id="regName" placeholder="Enter your name" required>
+          </div>
+          <div class="auth-field">
+            <label for="regEmail">Email*</label>
+            <input type="email" id="regEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="auth-field">
+            <label for="regPassword">Password*</label>
+            <input type="password" id="regPassword" placeholder="Create a password" minlength="8" required>
+            <small class="auth-hint">Must be at least 8 characters.</small>
+          </div>
+
+          <p class="auth-feedback" id="authFeedback" role="status"></p>
+
+          <button type="submit" class="auth-btn-primary">Create account</button>
+          <button type="button" class="auth-btn-google" id="googleAuthBtn">
+            <span class="g-badge">G</span>
+            <span>Sign up with Google</span>
+          </button>
+
+          <p class="auth-switch">Already have an account? <a href="signin.html">Log in</a></p>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="signup.js"></script>
+</body>
+</html>
