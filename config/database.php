@@ -4,7 +4,7 @@
 $host = "localhost";
 $dbname = "layali";
 $username = "root";
-$password = "";
+$password = "database123";
 
 try {
 
