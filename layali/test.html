@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests Personne 2</title>
+<h3>Inscription</h3>
+<form data-url="auth/register.php">
+<input name="nom" placeholder="nom"><input name="prenom" placeholder="prénom">
+<input name="email" placeholder="email"><input name="mot_de_passe" type="password" placeholder="mot de passe">
+<input name="confirmation" type="password" placeholder="confirmation">
+<input name="adresse" placeholder="adresse"><input name="telephone" placeholder="téléphone">
+<button>S'inscrire</button></form>
+<h3>Connexion</h3>
+<form data-url="auth/login.php"><input name="email" placeholder="email">
+<input name="mot_de_passe" type="password" placeholder="mot de passe"><button>Se connecter</button></form>
+<h3>Commande</h3>
+<form data-url="orders/create-order.php"><input name="adresse" placeholder="adresse">
+<input name="panier" value='[{"id":2,"quantite":1}]'><button>Commander</button></form>
+<h3>Favoris</h3>
+<form data-url="favorites/favorites.php"><input name="produit_id" value="2">
+<select name="action"><option>ajouter</option><option>retirer</option></select><button>OK</button></form>
+<form data-url="auth/logout.php"><button>Déconnexion</button></form>
+<p><a href="products/get-products.php">Produits</a> | <a href="products/get-product.php?id=2">Produit 2</a> |
+<a href="orders/history.php">Historique</a> | <a href="favorites/favorites.php">Mes favoris</a></p>
+<pre id="res"></pre>
+<script>
+document.querySelectorAll('form').forEach(f => f.onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch(f.dataset.url, { method: 'POST', body: new FormData(f) });
+  document.getElementById('res').textContent = r.status + ' ' + await r.text();
+});
+</script></html>
